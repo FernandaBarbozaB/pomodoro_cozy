@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Pomodoro Timer 🌿</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- BOTÕES FLUTUANTES PARA ABRIR PAINÉIS -->
+  <button id="toggle-left-btn" class="floating-btn left" onclick="toggleLeftPanel()">
+    📜 Notas & Histórico
+  </button>
+  
+  <button id="toggle-right-btn" class="floating-btn right" onclick="toggleRightPanel()">
+    🌸 Menu
+  </button>
+
+  <!-- PAINEL ESQUERDO (RETRÁTIL) -->
+  <aside id="left-panel" class="side-panel left-panel collapsed">
+    <div class="panel-header">
+      <h2>Minhas Anotações & Histórico</h2>
+      <button class="close-btn" onclick="toggleLeftPanel()">✕</button>
+    </div>
+
+    <!-- Bloco de Notas em Lista -->
+    <div class="card">
+      <h3>📝 Bloco de Notas</h3>
+      <div class="notes-form">
+        <input type="text" id="note-title-input" placeholder="Título da nota...">
+        <textarea id="note-text-input" placeholder="Escreva aqui sua anotação cozy..."></textarea>
+        <button onclick="addNote()">+ Salvar Nota</button>
+      </div>
+      <div id="notes-list" class="notes-list"></div>
+    </div>
+
+    <!-- Histórico de Pomodoros -->
+    <div class="card">
+      <h3>📜 Histórico de Foco</h3>
+      <ul id="history-list"></ul>
+    </div>
+  </aside>
+
+  <!-- PAINEL CENTRAL: Timer Pomodoro -->
+  <main class="center-panel">
+    <div class="coins-badge">
+      🪙 <span id="coin-count">0</span> Moedas Cozy
+    </div>
+
+    <div class="timer-card">
+      <h1 id="timer-display">25:00</h1>
+      <p id="timer-status">Hora de focar ✨</p>
+      
+      <div class="timer-controls">
+        <button id="btn-start">Início</button>
+        <button id="btn-pause">Pausar</button>
+        <button id="btn-reset">Reiniciar</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- PAINEL DIREITO (RETRÁTIL) -->
+  <aside id="right-panel" class="side-panel right-panel collapsed">
+    <div class="panel-header">
+      <h2>Menu Cozy</h2>
+      <button class="close-btn" onclick="toggleRightPanel()">✕</button>
+    </div>
+
+    <nav class="sidebar-menu">
+      <ul>
+        <li><button class="nav-btn active" onclick="switchTab('tab-inicio')">🏡 Início</button></li>
+        <li><button class="nav-btn" onclick="switchTab('tab-receitas')">🧁 Receitas (<span id="unlocked-count">0</span>/30)</button></li>
+        <li><button class="nav-btn" onclick="switchTab('tab-playlist')">🎵 Playlist</button></li>
+        <li><button class="nav-btn" onclick="switchTab('tab-sobre')">🐾 Sobre & Testes</button></li>
+      </ul>
+    </nav>
+
+    <!-- Conteúdos das Abas -->
+    <div class="content-area">
+      <div id="tab-inicio" class="tab-content active">
+        <h3>Bem-vindo(a) 🌱</h3>
+        <p>Complete 25 minutos de foco para ganhar 25 moedas e desbloquear receitas deliciosas no menu lateral!</p>
+      </div>
+
+      <div id="tab-receitas" class="tab-content">
+        <h3>Lojinha de Receitas ☕</h3>
+        <p><small>Clique em uma receita desbloqueada para ver os detalhes!</small></p>
+        <div id="recipes-grid" class="recipes-grid"></div>
+      </div>
+
+      <div id="tab-playlist" class="tab-content">
+        <h3>Músicas Relaxantes 🎶</h3>
+        <p>Ouça sua playlist favorita enquanto estuda:</p>
+        <iframe 
+          id="spotify-player"
+          class="spotify-embed" 
+          src="COLOQUE O LINK DA PLAYLIST AQUI" 
+          width="100%" 
+          height="152" 
+          frameborder="0" 
+          allowfullscreen="" 
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+          loading="lazy">
+        </iframe>
+      </div>
+
+      <!-- Aba Sobre com Ferramentas do Desenvolvedor -->
+      <div id="tab-sobre" class="tab-content">
+        <h3>Sobre o Cozy App 🐰</h3>
+        <p>Desenvolvido para criar um espaço calmo, produtivo e com recompensas fofas.</p>
+        
+        <div class="dev-tools">
+          <h4>🛠️ Painel do Desenvolvedor</h4>
+          <p><small>Use estes botões para testar seu app sem precisar esperar o tempo do timer:</small></p>
+          <button onclick="cheatAddCoins()" class="btn-dev">+100 Moedas 🪙</button>
+          <button onclick="cheatResetAll()" class="btn-dev btn-danger">Resetar Tudo (Zerar)</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL PARA EXIBIR DETALHES DA RECEITA -->
+  <div id="recipe-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeRecipeModal()">&times;</span>
+      <h2 id="modal-recipe-title">Título da Receita</h2>
+      <hr>
+      <p id="modal-recipe-text">Texto da receita aqui...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
